@@ -1,0 +1,106 @@
+import java.util.ArrayList;
+import java.util.List;
+
+// Common interface for all smart devices
+interface SmartDevice {
+    void turnOn();
+    void turnOff();
+    String getStatus();
+}
+
+// Example: Smart Light
+class SmartLight implements SmartDevice {
+    private boolean isOn = false;
+
+    @Override
+    public void turnOn() {
+        isOn = true;
+        System.out.println("Smart Light is ON");
+    }
+
+    @Override
+    public void turnOff() {
+        isOn = false;
+        System.out.println("Smart Light is OFF");
+    }
+
+    @Override
+    public String getStatus() {
+        return isOn ? "Light is ON" : "Light is OFF";
+    }
+}
+
+// Example: Smart Fan
+class SmartFan implements SmartDevice {
+    private boolean isOn = false;
+
+    @Override
+    public void turnOn() {
+        isOn = true;
+        System.out.println("Smart Fan is ON");
+    }
+
+    @Override
+    public void turnOff() {
+        isOn = false;
+        System.out.println("Smart Fan is OFF");
+    }
+
+    @Override
+    public String getStatus() {
+        return isOn ? "Fan is ON" : "Fan is OFF";
+    }
+}
+
+// Smart Home Controller to manage devices
+class SmartHomeController {
+    private List<SmartDevice> devices = new ArrayList<>();
+
+    public void addDevice(SmartDevice device) {
+        devices.add(device);
+    }
+
+    public void turnAllOn() {
+        for (SmartDevice d : devices) {
+            d.turnOn();
+        }
+    }
+
+    public void turnAllOff() {
+        for (SmartDevice d : devices) {
+            d.turnOff();
+        }
+    }
+
+    public void showStatuses() {
+        for (SmartDevice d : devices) {
+            System.out.println(d.getStatus());
+        }
+    }
+}
+
+// Main class to test the system
+public class SmartHomeSystem {
+    public static void main(String[] args) {
+        SmartHomeController controller = new SmartHomeController();
+
+        // Add devices
+        SmartDevice light = new SmartLight();
+        SmartDevice fan = new SmartFan();
+
+        controller.addDevice(light);
+        controller.addDevice(fan);
+
+        // Turn all devices ON
+        controller.turnAllOn();
+        controller.showStatuses();
+
+        // Turn all devices OFF
+        controller.turnAllOff();
+        controller.showStatuses();
+
+        // 🔹 Adding a new device in the future:
+        // Just create a new class (e.g., SmartAC) that implements SmartDevice
+        // and add it here without changing SmartHomeController code.
+    }
+}
